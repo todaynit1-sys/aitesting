@@ -41,6 +41,7 @@ if (youtube.channelUrl) {
   for (const link of document.querySelectorAll('[data-youtube]')) {
     link.href = youtube.channelUrl;
     link.querySelector('[data-youtube-label]').textContent = '유튜브 채널 보기';
+    link.hidden = false;
   }
 }
 

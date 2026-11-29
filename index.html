@@ -366,8 +366,7 @@
       </header>
       <div class="contact-actions">
         <div>
-          <button type="button" class="button primary" disabled data-contact="email" aria-describedby="email-pending">이메일로 문의하기</button>
-          <p class="pending" id="email-pending">[확인 필요: 문의용 이메일]</p>
+          <a class="button primary" href="mailto:aitestinglabb@gmail.com">이메일로 문의하기</a>
         </div>
         <div>
           <button type="button" class="button secondary" disabled data-contact="channelUrl" aria-describedby="channel-pending">유튜브 채널</button>
@@ -383,9 +382,8 @@
   </footer>
   <div class="mobile-contact"><a class="button primary" href="#contact">기관 맞춤 강의 문의</a></div>
   <script>
-    // 확인된 연락처와 영상 ID를 입력하면 해당 링크가 활성화됩니다.
+    // 확인된 채널 주소와 영상 ID를 입력하면 해당 링크가 활성화됩니다.
     const contact = {
-      email: '',
       channelUrl: '',
       episodeId: '',
     };
@@ -432,10 +430,6 @@
       link.textContent = placeholder.textContent;
       placeholder.replaceWith(link);
       label.hidden = true;
-    }
-
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
-      enableContactLink('email', `mailto:${encodeURIComponent(contact.email).replace('%40', '@')}`);
     }
 
     if (/^https:\/\/(?:www\.)?youtube\.com\/.+/.test(contact.channelUrl)) {

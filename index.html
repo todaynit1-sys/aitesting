@@ -199,6 +199,8 @@
     @media (max-width: 640px) {
       :root { --mobile-contact-height: calc(4.25rem + env(safe-area-inset-bottom, 0px)); scroll-padding-block-end: var(--mobile-contact-height); }
       body { padding-block-end: var(--mobile-contact-height); }
+      .header-inner nav { column-gap: .24rem; }
+      .hero .actions .button { padding-inline: .6rem; }
       .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .trust-grid li:nth-child(odd) { border-inline-start: 0; }
       .trust-grid li:nth-child(n+3) { border-block-start: 1px solid var(--line); }
@@ -208,6 +210,10 @@
       .footer p span { display: block; }
       .mobile-contact { display: flex; align-items: center; position: fixed; z-index: 1; inset: auto 0 0; min-block-size: var(--mobile-contact-height); padding: .5rem max(1rem, env(safe-area-inset-right, 0px)) calc(.5rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px)); border-block-start: 1px solid var(--line); background: var(--paper); }
       .mobile-contact .button { inline-size: 100%; }
+    }
+
+    @media (max-width: 350px) {
+      .hero .actions { display: grid; }
     }
 
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

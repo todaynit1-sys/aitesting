@@ -76,6 +76,11 @@
     .episode-art iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
     .episode-play { position: absolute; inset: auto auto .7rem .7rem; color: var(--green); background: var(--surface); }
     .episode-play:hover { background: var(--sage); }
+    .featured-art { min-block-size: 200px; }
+    .featured-art :is(img, iframe) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+    .featured-art img { object-fit: cover; }
+    .featured-video { margin-block-end: clamp(1rem, 2.6vw, 2rem); }
+    .content-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
     .episode-graphic { inline-size: 86%; text-align: center; color: #fafff5; }
     .graphic-query { display: inline-flex; align-items: center; gap: .3em; padding: .4em .65em; border: 1px solid #96b8a5; border-radius: .42rem; background: #103f35; font-size: clamp(1rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing: -.045em; }
     .cursor { inline-size: .09em; block-size: .9em; background: #c9edaa; }
@@ -344,7 +349,10 @@
       <div class="shell section content-intro">
         <header class="section-intro" data-reveal>
           <h2 id="content-title">유튜브에서 먼저 만나 보세요</h2>
-          <a class="text-link" href="#prompts">강의 프롬프트 모음집 보기</a>
+          <div class="content-links">
+            <a class="text-link" href="https://www.youtube.com/channel/UCeOf0g6mQvJyKSM-6if2tmg">AI시험연구소 유튜브 채널 보기</a>
+            <a class="text-link" href="#prompts">강의 프롬프트 모음집 보기</a>
+          </div>
         </header>
         <ul class="series-grid" aria-label="콘텐츠 시리즈" role="list">
           <li><a href="#episodes">AI 기본기</a></li>
@@ -353,18 +361,30 @@
           <li><span>AI 이슈 정리</span></li>
         </ul>
       </div>
+      <article class="shell episode featured-video" aria-labelledby="featured-video-title">
+        <div class="episode-art featured-art" id="featured-player">
+          <img src="https://i.ytimg.com/vi/xnDhswtNccU/hq720.jpg" alt="" width="720" height="404" loading="lazy">
+          <button class="button episode-play" type="button" id="featured-play" data-video-id="xnDhswtNccU" hidden>홈페이지에서 재생</button>
+        </div>
+        <div class="episode-copy">
+          <p class="eyebrow">첫 영상 · AI 리터러시 · 5분 2초</p>
+          <h3 id="featured-video-title">AI 때문에 직업이 사라진다? AI 시대의 마부가 되지 않으려면</h3>
+          <p>자동차가 등장했을 때 마부에게 어떤 일이 생겼을까요? 그 이야기에서 출발해, AI 시대에 우리가 익혀야 할 능력을 살펴봅니다.</p>
+          <a class="text-link" href="https://www.youtube.com/watch?v=xnDhswtNccU">유튜브에서 영상 보기</a>
+        </div>
+      </article>
       <article class="shell episode" id="episodes" aria-labelledby="episode-title">
-        <div class="episode-art" id="episode-art">
+        <div class="episode-art">
           <div class="episode-graphic" aria-hidden="true">
             <div class="graphic-query">오늘 점심은 김치<span class="cursor"></span></div>
             <div class="graphic-answers"><span>찌개</span><span>볶음밥</span><span>전</span></div>
           </div>
         </div>
         <div class="episode-copy">
-          <p class="eyebrow">0편 <span aria-hidden="true">·</span> <span id="episode-status">내용 미리보기</span></p>
+          <p class="eyebrow">0편 · 내용 미리보기</p>
           <h3 id="episode-title">같은 질문에 AI 답은<br class="episode-break"> 왜 매번 다를까?</h3>
           <p>AI는 이어질 말의 후보 중 하나를 고르고, 이 과정을 반복해 문장을 만듭니다. 질문에 조건을 더하면 어떤 답이 달라지는지 살펴봅니다.</p>
-          <a id="episode-link" class="text-link" href="#experiment">0편 예제로 직접 비교하기</a>
+          <a class="text-link" href="#experiment">0편 예제로 직접 비교하기</a>
         </div>
       </article>
       <section class="experiment" id="experiment" aria-labelledby="experiment-title">
@@ -407,8 +427,7 @@
           <a class="button primary" href="mailto:aitestinglabb@gmail.com">이메일로 문의하기</a>
         </div>
         <div>
-          <button type="button" class="button secondary" disabled data-contact="channelUrl" aria-describedby="channel-pending">유튜브 채널</button>
-          <p class="pending" id="channel-pending">[확인 필요: 채널 주소]</p>
+          <a class="button secondary" href="https://www.youtube.com/channel/UCeOf0g6mQvJyKSM-6if2tmg">유튜브 채널</a>
         </div>
       </div>
     </section>
@@ -500,12 +519,6 @@
   </footer>
   <div class="mobile-contact"><a class="button primary" href="#contact">기관 맞춤 강의 문의</a></div>
   <script>
-    // 확인된 채널 주소와 영상 ID를 입력하면 해당 링크가 활성화됩니다.
-    const contact = {
-      channelUrl: '',
-      episodeId: '',
-    };
-
     const promptSwitch = document.querySelector('.prompt-switch');
     const promptExamples = document.querySelectorAll('.prompt-example');
     const copyRow = document.querySelector('.copy-row');
@@ -614,44 +627,18 @@
     libraryCount.hidden = false;
     libraryFilter.hidden = false;
 
-    function enableContactLink(key, href) {
-      const placeholder = document.querySelector(`[data-contact="${key}"]`);
-      const label = document.getElementById(placeholder.getAttribute('aria-describedby'));
-      const link = document.createElement('a');
-      link.className = placeholder.className;
-      link.href = href;
-      link.textContent = placeholder.textContent;
-      placeholder.replaceWith(link);
-      label.hidden = true;
-    }
-
-    if (/^https:\/\/(?:www\.)?youtube\.com\/.+/.test(contact.channelUrl)) {
-      enableContactLink('channelUrl', contact.channelUrl);
-    }
-
-    if (/^[\w-]{11}$/.test(contact.episodeId)) {
-      const art = document.querySelector('#episode-art');
-      const status = document.querySelector('#episode-status');
-      const link = document.querySelector('#episode-link');
-      const play = document.createElement('button');
-      play.type = 'button';
-      play.className = 'button episode-play';
-      play.textContent = '0편 재생하기';
-      art.append(play);
-      status.textContent = '유튜브 영상';
-      link.href = `https://www.youtube.com/watch?v=${contact.episodeId}`;
-      link.textContent = '유튜브에서 0편 보기';
-
-      play.addEventListener('click', () => {
-        const frame = document.createElement('iframe');
-        frame.src = `https://www.youtube-nocookie.com/embed/${contact.episodeId}?autoplay=1`;
-        frame.title = 'AI 기본기 0편 · 같은 질문에 AI 답은 왜 매번 다를까?';
-        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        frame.allowFullscreen = true;
-        art.replaceChildren(frame);
-        frame.focus();
-      });
-    }
+    const featuredPlay = document.querySelector('#featured-play');
+    featuredPlay.hidden = false;
+    featuredPlay.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${featuredPlay.dataset.videoId}?autoplay=1`;
+      frame.title = document.querySelector('#featured-video-title').textContent;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      document.querySelector('#featured-player').replaceChildren(frame);
+      frame.focus();
+    });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (!reducedMotion.matches && 'IntersectionObserver' in window && 'animate' in Element.prototype) {

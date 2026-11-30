@@ -252,6 +252,21 @@
       .library-controls { grid-template-columns: minmax(0, 1fr) auto; }
       .library-search { grid-column: 1 / -1; }
     }
+    @media (min-width: 641px) and (max-width: 56rem) {
+      .lecture-grid { grid-template-columns: minmax(0, 1fr); }
+      .lecture-card { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: 1.5rem; align-items: start; }
+      .lecture-card ul { margin-block-start: 0; }
+    }
+    @media (max-width: 640px) {
+      .header-inner nav { justify-content: space-between; }
+      .header-inner nav a, .button, .prompt-switch label { font-size: 1rem; }
+      .hero .actions, .contact-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+      .hero .button, .contact-actions .button { min-block-size: 48px; }
+      .section h2 { line-height: 1.32; }
+      .section p, .library p, .lecture-card li { overflow-wrap: anywhere; word-break: keep-all; }
+      .method-grid { row-gap: 1.6rem; }
+      .lecture-card li + li { margin-block-start: .5rem; }
+    }
   </style>
 </head>
 <body id="top">

@@ -158,6 +158,7 @@
     .lecture-card ul { margin: .85rem 0 0; padding-inline-start: 1.15rem; }
     .lecture-card li + li { margin-block-start: .25rem; }
     .lecture-card li { word-break: keep-all; }
+    .lecture-outcome { margin-block-start: .65rem; line-height: 1.55; word-break: keep-all; }
     .audiences { display: flex; flex-wrap: wrap; gap: .45rem .6rem; padding: 0; margin: 1.3rem 0 0; list-style: none; }
     .audiences li { border: 1px solid var(--line); border-radius: 2rem; padding: .35rem .85rem; }
     .lecture-inquiry { margin-block-start: .85rem; color: var(--paper); }
@@ -291,10 +292,10 @@
       <div class="hero-copy">
         <p class="eyebrow">현직 석·박사가 실제로 쓰는 AI</p>
         <h1 id="hero-title">AI, 직접 써보고<br><em>제대로 써먹기.</em></h1>
-        <p class="hero-description">연구와 실무에서 매일 AI를 쓰는 석·박사 부부입니다. 직접 써 보고 검증한 활용법을 쉽게 풀어 드립니다.</p>
+        <p class="hero-description">연구와 실무에서 직접 써 본 AI 활용법을 전합니다. 기업·대학·대학원의 업무와 수강생 수준에 맞춰 2·4·6시간 실습 강의를 설계합니다.</p>
         <div class="actions">
           <a class="button primary" href="#contact">기관 맞춤 강의 문의 <span aria-hidden="true">→</span></a>
-          <a class="button secondary" href="#content">유튜브 콘텐츠 보기</a>
+          <a class="button secondary" href="#episode-preview">유튜브로 강의 미리보기</a>
         </div>
       </div>
       <figure class="hero-art">
@@ -304,10 +305,10 @@
 
     <div class="trust">
       <ul class="shell trust-grid" aria-label="연구소와 강의 이력" role="list">
-        <li><strong>석·박사</strong><span>연구자 부부가 함께 운영</span></li>
+        <li><strong>석·박사</strong><span>연구자가 강의와 영상 제작</span></li>
         <li><strong>20회+</strong><span>기업·대학·대학원 강의</span></li>
         <li class="publication"><span>AI 교육 및 활용법에 관한</span> <strong>논문 게재</strong></li>
-        <li><strong>2·4·6h</strong><span>기관 맞춤 이론+실습</span></li>
+        <li><strong>2·4·6시간</strong><span>기관 맞춤 이론+실습</span></li>
       </ul>
     </div>
 
@@ -363,15 +364,15 @@
         </header>
         <div class="lecture-grid">
           <article class="lecture-card">
-            <h3><span>2시간</span>입문 특강</h3>
+            <div><h3><span>2시간</span>입문 특강</h3><p class="lecture-outcome">AI를 처음 쓰는 구성원이 프롬프트부터 직접 작성해 봅니다.</p></div>
             <ul><li>AI는 답을 어떻게 만드나</li><li>잘 시키는 법, 프롬프트 기본</li><li>바로 따라 하는 실습</li></ul>
           </article>
           <article class="lecture-card lecture-featured">
-            <h3><span>4시간</span>실무 활용 과정</h3>
+            <div><h3><span>4시간</span>실무 활용 과정</h3><p class="lecture-outcome">기관의 업무에 맞춰 질문을 설계하고 답변을 고쳐 씁니다.</p></div>
             <ul><li>프롬프트 설계와 고쳐 쓰기</li><li>내 자료를 넣고 일 시키기</li><li>기관 업무 맞춤 실습</li><li>AI 안전하게 쓰는 법</li></ul>
           </article>
           <article class="lecture-card">
-            <h3><span>6시간</span>심화 워크숍</h3>
+            <div><h3><span>6시간</span>심화 워크숍</h3><p class="lecture-outcome">문서 작성과 업무 자동화를 연습하고 팀별 과제에 피드백을 받습니다.</p></div>
             <ul><li>업무 자동화·문서 작성 실전</li><li>바이브코딩 맛보기</li><li>팀별 과제 수행과 피드백</li></ul>
           </article>
         </div>
@@ -386,6 +387,7 @@
           <h2 id="content-title">유튜브에서 먼저 만나 보세요</h2>
           <p>일상 비유로 AI의 원리를 배우고, 업무와 공부에 쓸 프롬프트를 직접 써 보세요.</p>
           <div class="content-links">
+            <a class="text-link" href="#episode-preview">처음이라면 0편부터 보기</a>
             <a class="text-link" href="https://www.youtube.com/channel/UCeOf0g6mQvJyKSM-6if2tmg">AI시험연구소 유튜브 채널 보기</a>
             <a class="text-link" href="#prompts">강의 프롬프트 모음집 보기</a>
           </div>

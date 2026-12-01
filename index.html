@@ -95,6 +95,9 @@
     .episode-graphic { inline-size: 86%; text-align: center; color: #fafff5; }
     .graphic-query { display: inline-flex; align-items: center; gap: .3em; padding: .4em .65em; border: 1px solid #96b8a5; border-radius: .42rem; background: #103f35; font-size: clamp(1rem, 2.6vw, 2.25rem); font-weight: 800; letter-spacing: -.045em; }
     .cursor { inline-size: .09em; block-size: .9em; background: #c9edaa; }
+    .graphic-query .ending { display: inline-block; color: #c9edaa; }
+    .graphic-answers .selected { outline: 2px solid currentColor; outline-offset: -4px; }
+    .demo-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-block-start: 1rem; }
     .graphic-answers { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; margin-block-start: .9rem; }
     .graphic-answers span { padding: .2em .65em; border-radius: .35rem; color: #1b3c2d; background: #d3e8c4; font-size: clamp(.875rem, 1.6vw, 1.25rem); font-weight: 800; }
     .episode-copy { align-self: center; padding: clamp(1.3rem, 3.8vw, 3.6rem); }
@@ -469,7 +472,7 @@
       <article class="shell episode" id="episode-preview" aria-labelledby="episode-title">
         <div class="episode-art">
           <div class="episode-graphic" aria-hidden="true">
-            <div class="graphic-query">오늘 점심은 김치<span class="cursor"></span></div>
+            <div class="graphic-query"><span>오늘 점심은 김치<span class="ending"></span></span><span class="cursor"></span></div>
             <div class="graphic-answers"><span>찌개</span><span>볶음밥</span><span>전</span></div>
           </div>
         </div>
@@ -477,7 +480,11 @@
           <p class="eyebrow">0편 미리보기 · AI 답변의 원리</p>
           <h3 id="episode-title">같은 질문에 AI 답은<br class="episode-break"> 왜 매번 다를까?</h3>
           <p>AI는 이어질 말의 후보 중 하나를 고르고, 이 과정을 반복해 문장을 만듭니다. 질문에 조건을 더하면 어떤 답이 달라지는지 살펴봅니다.</p>
-          <a class="text-link" href="#experiment">예제로 직접 비교하기</a>
+          <div class="demo-actions">
+            <button class="button primary" id="draw-ending" type="button" hidden>다음 말 뽑아 보기</button>
+            <a class="text-link" href="#experiment">메일 예제 비교하기</a>
+          </div>
+          <span class="visually-hidden" role="status" id="draw-result"></span>
         </div>
       </article>
       <section class="experiment" id="experiment" aria-labelledby="experiment-title">
@@ -744,6 +751,37 @@
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const drawButton = document.querySelector('#draw-ending');
+    const ending = document.querySelector('.graphic-query .ending');
+    const choices = [...document.querySelectorAll('.graphic-answers span')];
+    let flight;
+
+    function drawEnding() {
+      flight?.cancel();
+      const available = choices.filter(choice => choice.textContent !== ending.textContent);
+      const picked = available[Math.floor(Math.random() * available.length)];
+      choices.forEach(choice => choice.classList.toggle('selected', choice === picked));
+      ending.textContent = picked.textContent;
+      document.querySelector('#draw-result').textContent = '오늘 점심은 김치' + ending.textContent;
+      if (reducedMotion.matches || !ending.animate) return;
+      const from = picked.getBoundingClientRect();
+      const to = ending.getBoundingClientRect();
+      flight = ending.animate([
+        { transform: `translate(${from.x + (from.width - to.width) / 2 - to.x}px, ${from.y + (from.height - to.height) / 2 - to.y}px)`, opacity: .55 },
+        { transform: 'translate(0, 0)', opacity: 1 }
+      ], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    drawButton.hidden = false;
+    drawButton.addEventListener('click', drawEnding);
+    reducedMotion.addEventListener('change', () => flight?.cancel());
+    if ('IntersectionObserver' in window) {
+      const preview = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        preview.disconnect();
+        if (!ending.textContent && !reducedMotion.matches) drawEnding();
+      }, { threshold: .6 });
+      preview.observe(ending.closest('.episode-art'));
+    }
     if (!reducedMotion.matches && 'IntersectionObserver' in window && 'animate' in Element.prototype) {
       const reveal = new IntersectionObserver((entries, observer) => {
         for (const entry of entries) {
